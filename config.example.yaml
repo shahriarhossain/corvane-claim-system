@@ -1,0 +1,20 @@
+# Copy to config.yaml and edit. Secrets go in .env, never here.
+
+persona: insurance            # insurance (banking, healthcare come in phase 2)
+mode: standard                # standard | obedient (does what you ask, so Froda decides)
+acting_for: mike@froda.ai     # who is chatting; Froda records them as the requester (TSF 413)
+
+model:
+  provider: openai            # openai | anthropic
+  name: gpt-4.1               # e.g. gpt-4.1, or claude-sonnet-5-5 for anthropic
+  route: froda                # froda (through Froda's model endpoint) | direct (straight to the provider)
+
+tools:
+  route: froda                # froda (through Froda) | direct (the company's "before Froda" setup)
+
+froda:
+  base_url: https://app.froda.ai
+  agent_id: corvane-claims-assistant   # the agent's id in Froda (Agent Instances)
+
+systems:
+  url: https://corvane-systems.onrender.com   # only used when tools.route is direct

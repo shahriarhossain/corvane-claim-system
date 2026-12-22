@@ -1,0 +1,15 @@
+# Render blueprint for the fictional company systems (AGT 001 §4).
+# Only these systems run on Render; Froda and the agent don't.
+services:
+  - type: web
+    name: froda-test-company-systems
+    runtime: python
+    plan: free
+    buildCommand: pip install -r systems/requirements.txt
+    startCommand: uvicorn systems.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SYSTEMS_API_KEY
+        generateValue: true

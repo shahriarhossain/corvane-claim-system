@@ -1,0 +1,3 @@
+# The fictional company systems (Render).
+fastapi>=0.168,<1
+uvicorn>=0.30
